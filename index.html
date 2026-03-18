@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Archive Thought-Leadership Desk — Turn Private Context Into Publishable Authority</title>
+<meta name="description" content="We turn approved emails, notes, screenshots, docs, and past writing into publishable thought-leadership drafts — without flattening your voice or leaking the private context that made the insight valuable.">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #fafaf8;
+  --warm: #f5f3ef;
+  --accent: #2c5f4a;
+  --accent-light: #e8f0ec;
+  --muted: #6b6b6b;
+  --border: #e0ddd8;
+  --max-w: 720px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 17px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.section { padding: 4.5rem 1.5rem; }
+.narrow { max-width: var(--max-w); margin: 0 auto; }
+.section--warm { background: var(--warm); }
+
+/* Hero */
+.hero { padding: 5.5rem 1.5rem 4rem; }
+.hero h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 640px;
+}
+.hero .subtitle {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.6;
+}
+.hero .cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: opacity 0.15s;
+  cursor: pointer;
+  border: none;
+}
+.btn:hover { opacity: 0.88; text-decoration: none; }
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.hero .audience-note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Section headings */
+.section h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.25rem;
+  line-height: 1.25;
+}
+.section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.section p + p, .section p + ul, .section ul + p { margin-top: 1rem; }
+.section ul { padding-left: 1.25rem; }
+.section li { margin-bottom: 0.4rem; }
+.section li::marker { color: var(--accent); }
+
+/* Archive list (problem section) */
+.archive-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.archive-list li {
+  padding: 0.55rem 0.85rem;
+  background: var(--accent-light);
+  border-radius: 5px;
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+/* Workflow diagram */
+.workflow {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.workflow-step {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  align-items: center;
+  background: var(--paper);
+  padding: 1rem 1.1rem;
+}
+.section--warm .workflow-step { background: var(--warm); }
+.workflow-step .num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.workflow-step .label { font-size: 0.95rem; }
+
+/* Source lanes vs never-publish */
+.lanes {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) { .lanes { grid-template-columns: 1fr; } }
+.lane-card {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.lane-card h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+.lane-card--approved { border-color: var(--accent); }
+.lane-card--approved h4 { color: var(--accent); }
+.lane-card--private h4 { color: #8b5e3c; }
+.lane-card--private { border-color: #d4b896; }
+.lane-card ul { padding-left: 1.1rem; font-size: 0.92rem; }
+.lane-card li { margin-bottom: 0.3rem; }
+
+/* Offer ladder */
+.offers {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.offer-card {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.offer-card h3 { margin-bottom: 0.35rem; }
+.offer-card .fit {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+  font-style: italic;
+}
+.offer-card ul { font-size: 0.93rem; }
+.offer-card--highlight {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* Use cases */
+.use-cases {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) { .use-cases { grid-template-columns: 1fr; } }
+.use-case {
+  border-left: 3px solid var(--accent);
+  padding: 1rem 1.1rem;
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+}
+.use-case h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+.use-case p { font-size: 0.93rem; }
+
+/* FAQ */
+.faq-list { margin-top: 0.5rem; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.faq-q::after {
+  content: '+';
+  font-size: 1.3rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.faq-item.open .faq-q::after { content: '\2212'; }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-top: 0.7rem;
+}
+
+/* Final CTA */
+.final-cta {
+  text-align: center;
+  padding: 4.5rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+}
+.final-cta h2 {
+  color: #fff;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+.final-cta p {
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.final-cta .btn--white {
+  background: #fff;
+  color: var(--accent);
+  font-weight: 700;
+}
+.final-cta .btn--white:hover { opacity: 0.92; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .hero h1 { font-size: 1.75rem; }
+  .section { padding: 3rem 1.25rem; }
+  .hero { padding: 3.5rem 1.25rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="narrow">
+    <h1>Your best content is probably already hiding in your archive.</h1>
+    <p class="subtitle">We turn approved emails, notes, screenshots, docs, and past writing into publishable thought-leadership drafts&thinsp;&mdash;&thinsp;without flattening your voice or leaking the private context that made the insight valuable in the first place.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn--primary">Map My Archive Themes</a>
+      <a href="#workflow" class="btn btn--secondary">See the Privacy Workflow</a>
+    </div>
+    <p class="audience-note">For founders, consultants, executives, and niche experts with years of scattered private context and inconsistent publishing.</p>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="section section--warm">
+  <div class="narrow">
+    <h2>Smart people often have an archive problem, not an ideas problem.</h2>
+    <p>A lot of expertise-led professionals are sitting on years of usable material. Not in polished essays. In private fragments.</p>
+    <p>The insight is buried in:</p>
+    <ul class="archive-list">
+      <li>Sent emails and client threads</li>
+      <li>Notebook entries and rough memos</li>
+      <li>Screenshots and saved references</li>
+      <li>Old decks, planning docs, and drafts</li>
+      <li>Comments left for teammates</li>
+      <li>Saved links they meant to come back to</li>
+    </ul>
+    <p>The problem is not that the thinking is weak. The problem is that the thinking is trapped in forms that do not naturally become publishable content.</p>
+  </div>
+</section>
+
+<!-- Reframe -->
+<section class="section">
+  <div class="narrow">
+    <h2>Private context is often where the real authority lives.</h2>
+    <p>Generic content usually feels generic because it was born generic.</p>
+    <p>The stronger source material comes from lived work:</p>
+    <ul>
+      <li>Decisions you had to make under real constraints</li>
+      <li>Patterns you noticed repeatedly across projects</li>
+      <li>Mistakes you stopped making and now take for granted</li>
+      <li>Explanations you keep giving clients or teammates</li>
+      <li>Observations you wrote down when nobody was watching</li>
+    </ul>
+    <p>That is what makes a person's archive commercially interesting. Not because everything should be public. Because the archive contains the raw ingredients of a real point of view.</p>
+  </div>
+</section>
+
+<!-- Workflow -->
+<section id="workflow" class="section section--warm">
+  <div class="narrow">
+    <h2>We mine the archive, separate signal from sensitivity, and turn it into publishable drafts.</h2>
+    <p>The workflow is deliberately simple:</p>
+    <div class="workflow">
+      <div class="workflow-step"><span class="num">1</span><span class="label">Define approved source lanes</span></div>
+      <div class="workflow-step"><span class="num">2</span><span class="label">Set explicit "never publish" boundaries</span></div>
+      <div class="workflow-step"><span class="num">3</span><span class="label">Extract recurring ideas and usable patterns</span></div>
+      <div class="workflow-step"><span class="num">4</span><span class="label">Preserve voice, tone, and editorial judgment</span></div>
+      <div class="workflow-step"><span class="num">5</span><span class="label">Deliver posts, memos, essays, or newsletter drafts</span></div>
+    </div>
+
+    <h3 style="margin-top:2.5rem;">Source lanes vs. privacy boundaries</h3>
+    <p>You choose what enters the workflow. Everything else stays untouched.</p>
+    <div class="lanes">
+      <div class="lane-card lane-card--approved">
+        <h4>Approved Source Lanes</h4>
+        <ul>
+          <li>Inbox threads</li>
+          <li>Notes and docs</li>
+          <li>Screenshots and saved links</li>
+          <li>Old posts and drafts</li>
+          <li>Meeting notes</li>
+          <li>Voice note transcripts</li>
+        </ul>
+      </div>
+      <div class="lane-card lane-card--private">
+        <h4>Never Leaves Draft Stage</h4>
+        <ul>
+          <li>Confidential client details</li>
+          <li>Internal financials</li>
+          <li>Personally identifiable data</li>
+          <li>Anything you flag as sensitive</li>
+          <li>Raw material before your review</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:1.25rem; font-size:0.92rem; color:var(--muted);">This is not "upload your whole life and hope for the best." It is careful editorial mining with privacy rules.</p>
+  </div>
+</section>
+
+<!-- Offer Ladder -->
+<section class="section">
+  <div class="narrow">
+    <h2>Start with a proof-of-value sprint or build a recurring desk.</h2>
+    <div class="offers">
+      <div class="offer-card">
+        <h3>Archive Insight Sprint</h3>
+        <p class="fit">Best if you want proof that the archive contains usable public ideas.</p>
+        <ul>
+          <li>Archive triage and theme extraction</li>
+          <li>Privacy and redaction checklist</li>
+          <li>5 short-form drafts</li>
+          <li>1 longer memo or newsletter draft</li>
+          <li>Recommended editorial cadence</li>
+        </ul>
+      </div>
+      <div class="offer-card offer-card--highlight">
+        <h3>Personal Archive Thought-Leadership Desk</h3>
+        <p class="fit">Best if you want a recurring editorial engine built from approved private context.</p>
+        <ul>
+          <li>Recurring source-mining from approved material</li>
+          <li>3&ndash;5 short-form drafts per cycle</li>
+          <li>1 long-form memo, essay, or newsletter draft per cycle</li>
+          <li>Voice preservation and sensitivity review notes</li>
+          <li>Growing topic map for future issues and series</li>
+        </ul>
+      </div>
+      <div class="offer-card">
+        <h3>Private Authority System</h3>
+        <p class="fit">Best if you want topic architecture, recurring series, and stronger operating rules for what should or should not be published.</p>
+        <ul>
+          <li>Archive mining plus repeatable topic calendar</li>
+          <li>Content series architecture</li>
+          <li>Audience segment variants</li>
+          <li>Speaking notes or client memo adaptations</li>
+          <li>"Never publish" ruleset and escalation guidelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Use Cases -->
+<section class="section section--warm">
+  <div class="narrow">
+    <h2>Who this works for.</h2>
+    <div class="use-cases">
+      <div class="use-case">
+        <h4>Consultant</h4>
+        <p>Turn years of client emails and workshop notes into a weekly niche insight letter.</p>
+      </div>
+      <div class="use-case">
+        <h4>Founder</h4>
+        <p>Convert rough planning docs, customer replies, and old voice notes into sharper point-of-view posts.</p>
+      </div>
+      <div class="use-case">
+        <h4>Executive</h4>
+        <p>Extract repeatable management observations from memos and decision records without publishing confidential details.</p>
+      </div>
+      <div class="use-case">
+        <h4>Newsletter Operator</h4>
+        <p>Mine the backlog of saved links, notes, screenshots, and partial drafts instead of starting from scratch every week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Now -->
+<section class="section">
+  <div class="narrow">
+    <h2>Why this matters now.</h2>
+    <p>People increasingly believe AI can reason over personal context. They are right that archive-aware assistance is becoming possible. They are also right to be uneasy about privacy, taste, and judgment.</p>
+    <p>That creates a good service opportunity: not generic automation, not invasive "sync everything" chaos, but a privacy-first workflow that turns archive material into publishable authority with a human editorial layer.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--warm">
+  <div class="narrow">
+    <h2>Common questions.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Is this just AI ghostwriting with a privacy wrapper?</div>
+        <div class="faq-a">No. The core value is not generic drafting. It is source mining, editorial judgment, and sensitivity filtering from private material. AI is a tool in the process, not a replacement for the editorial decisions that make the output trustworthy.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need to hand over my entire inbox or drive?</div>
+        <div class="faq-a">No. The workflow begins with approved source lanes and a narrow pilot. You choose exactly which material enters the process. Everything else stays untouched.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What kinds of material work best?</div>
+        <div class="faq-a">Notes, old emails, drafts, screenshots, memos, and documents that reflect repeated thinking or recurring explanations. The richer and more opinionated the material, the stronger the output.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if a lot of my archive is too sensitive to publish?</div>
+        <div class="faq-a">That is normal and expected. The point is not to publish the raw material. The point is to derive safe, useful insight from it while keeping sensitive details out of the final draft.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why not just ask an AI tool to summarize my files?</div>
+        <div class="faq-a">Summarization is not editorial judgment. The commercial value is knowing what should become public, what should stay private, and how to phrase the result like a person with history rather than a dashboard. Raw AI summaries rarely clear the bar for publishable thought leadership.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I am worried about confidentiality.</div>
+        <div class="faq-a">That concern is healthy. The service is built around narrow pilots, approved source lanes, explicit redaction boundaries, and your review before anything is published. Nothing leaves draft stage without your sign-off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section id="contact" class="final-cta">
+  <h2>Stop waiting for the perfect blank page.</h2>
+  <p>If your best ideas are already scattered across years of private work, the next content system should start there. We will identify the ideas worth publishing, define privacy boundaries, and turn approved source material into drafts that feel like they came from a real person with history.</p>
+  <a href="mailto:kairosu.claw@gmail.com?subject=Archive%20Thought-Leadership%20Inquiry" class="btn btn--white">Map My Archive Themes</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Personal Archive Thought-Leadership Desk</p>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(function(q) {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
